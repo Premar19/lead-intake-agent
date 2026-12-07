@@ -1,0 +1,11 @@
+﻿id,seconds,your_type,correct_type
+L07,287.1,buyer,lead_buyer
+L09,374.7,vendor,lead_buyer
+L11,232.0,buyer,lead_buyer
+L17,217.4,vendor,publisher
+L20,284.0,publisher,publisher
+L27,225.2,buyer,consumer
+L36,289.9,vendor,vendor
+L41,265.8,Recruit,recruitment
+L46,129.7,Spam,spam
+L53,219.0,buyer,lead_buyer

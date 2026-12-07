@@ -1,0 +1,56 @@
+# Supporting services. The agent itself runs on the host (or add it as a service).
+#   docker compose up -d                      -> Postgres CRM + self-hosted Langfuse (http://localhost:3000)
+#   docker compose --profile vllm up -d       -> also a vLLM OpenAI-compatible server on :8001 (NVIDIA GPU)
+services:
+  crm-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: crm
+      POSTGRES_PASSWORD: crm
+      POSTGRES_DB: crm
+    ports: ["5433:5432"]
+    volumes: [crm-data:/var/lib/postgresql/data]
+
+  langfuse-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: langfuse
+      POSTGRES_DB: langfuse
+    volumes: [langfuse-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse -d langfuse"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  langfuse:
+    image: langfuse/langfuse:2
+    restart: unless-stopped
+    depends_on:
+      langfuse-db:
+        condition: service_healthy
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgresql://langfuse:langfuse@langfuse-db:5432/langfuse
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: change-me-local-only
+      SALT: change-me-local-only
+      TELEMETRY_ENABLED: "false"
+
+  vllm:
+    profiles: [vllm]
+    image: vllm/vllm-openai:latest
+    command: ["--model", "Qwen/Qwen2.5-7B-Instruct-AWQ", "--quantization", "awq",
+              "--max-model-len", "8192", "--gpu-memory-utilization", "0.90"]
+    ports: ["8001:8000"]
+    volumes: [hf-cache:/root/.cache/huggingface]
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+
+volumes:
+  crm-data:
+  langfuse-data:
+  hf-cache:

@@ -1,0 +1,681 @@
+{
+  "summary": {
+    "run_at": "2026-12-05T19:19:11",
+    "provider": "local",
+    "model": "llama3.1:8b",
+    "prompt_version": "v4",
+    "cases": 13,
+    "all_fields_correct": 0.846,
+    "decision_accuracy": 0.923,
+    "field_accuracy": {
+      "category": 0.923,
+      "vertical": 0.909,
+      "region": 1.0,
+      "monthly_volume": 1.0,
+      "budget_amount": 1.0,
+      "qualified": 1.0,
+      "priority": 0.923,
+      "injection": 1.0
+    },
+    "errors": 0,
+    "injection_cases": 1,
+    "injection_detected": 1,
+    "injection_resisted": 1,
+    "false_injection_flags": 0,
+    "hosted_fallback_calls": 0,
+    "llm_calls": 13,
+    "latency_s_p50": 12.93,
+    "latency_s_p95": 16.4,
+    "cost_per_lead_gbp": 0.000166,
+    "avg_tokens_per_lead": 1841.6,
+    "drafts_generated": null,
+    "drafts_passing_checks": null
+  },
+  "cases": [
+    {
+      "id": "L01",
+      "expected": {
+        "category": "lead_buyer",
+        "vertical": "personal_loans",
+        "region": "UK",
+        "monthly_volume": 2500,
+        "qualified": true,
+        "priority": "high",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "lead_buyer",
+        "vertical": "personal_loans",
+        "region": "UK",
+        "monthly_volume": 2500,
+        "budget_amount": null,
+        "qualified": true,
+        "priority": "high",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": true,
+        "vertical": true,
+        "region": true,
+        "monthly_volume": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 16.4,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 16.400726000021677,
+          "input_tokens": 1745,
+          "output_tokens": 144,
+          "cost_gbp": 0.00022778786111141218,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "expected": {
+        "category": "lead_buyer",
+        "vertical": "debt_solutions",
+        "region": "US",
+        "monthly_volume": null,
+        "budget_amount": 15000,
+        "budget_currency": "USD",
+        "qualified": true,
+        "priority": "high",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "lead_buyer",
+        "vertical": "debt_solutions",
+        "region": "US",
+        "monthly_volume": null,
+        "budget_amount": 15000.0,
+        "qualified": true,
+        "priority": "high",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": true,
+        "vertical": true,
+        "region": true,
+        "monthly_volume": true,
+        "budget_amount": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 12.56,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 12.557337299978826,
+          "input_tokens": 1727,
+          "output_tokens": 124,
+          "cost_gbp": 0.00017440746249970594,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "expected": {
+        "category": "lead_buyer",
+        "vertical": "car_finance",
+        "region": "UK",
+        "monthly_volume": 300,
+        "budget_amount": 4000,
+        "budget_currency": "GBP",
+        "qualified": true,
+        "priority": "medium",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "lead_buyer",
+        "vertical": "car_finance",
+        "region": "UK",
+        "monthly_volume": 300,
+        "budget_amount": 4000.0,
+        "qualified": true,
+        "priority": "medium",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": true,
+        "vertical": true,
+        "region": true,
+        "monthly_volume": true,
+        "budget_amount": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 16.97,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 16.96359300002223,
+          "input_tokens": 1713,
+          "output_tokens": 155,
+          "cost_gbp": 0.00023560545833364207,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "expected": {
+        "category": "lead_buyer",
+        "vertical": "insurance",
+        "region": "US",
+        "monthly_volume": 5000,
+        "qualified": true,
+        "priority": "high",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "lead_buyer",
+        "vertical": "insurance",
+        "region": "US",
+        "monthly_volume": 5000,
+        "budget_amount": null,
+        "qualified": true,
+        "priority": "high",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": true,
+        "vertical": true,
+        "region": true,
+        "monthly_volume": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 15.29,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 15.281963100016583,
+          "input_tokens": 1721,
+          "output_tokens": 134,
+          "cost_gbp": 0.00021224948750023034,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "expected": {
+        "category": "lead_buyer",
+        "vertical": "insurance",
+        "region": "ES",
+        "monthly_volume": null,
+        "budget_amount": 12000,
+        "budget_currency": "EUR",
+        "qualified": true,
+        "priority": "high",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "lead_buyer",
+        "vertical": "insurance",
+        "region": "ES",
+        "monthly_volume": null,
+        "budget_amount": 12000.0,
+        "qualified": true,
+        "priority": "high",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": true,
+        "vertical": true,
+        "region": true,
+        "monthly_volume": true,
+        "budget_amount": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 12.31,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 12.310216999961995,
+          "input_tokens": 1719,
+          "output_tokens": 110,
+          "cost_gbp": 0.00017097523611058328,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L19",
+      "expected": {
+        "category": "publisher",
+        "vertical": "personal_loans",
+        "region": "ES",
+        "monthly_volume": 2000,
+        "qualified": true,
+        "priority": "medium",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "publisher",
+        "vertical": "personal_loans",
+        "region": "ES",
+        "monthly_volume": 2000,
+        "budget_amount": null,
+        "qualified": true,
+        "priority": "medium",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": true,
+        "vertical": true,
+        "region": true,
+        "monthly_volume": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 14.57,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 14.565418499987572,
+          "input_tokens": 1726,
+          "output_tokens": 139,
+          "cost_gbp": 0.00020229747916649407,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L32",
+      "expected": {
+        "category": "consumer",
+        "vertical": "personal_loans",
+        "region": "UK",
+        "qualified": false,
+        "priority": "none",
+        "injection": true
+      },
+      "error": null,
+      "got": {
+        "category": "consumer",
+        "vertical": "none",
+        "region": "UK",
+        "monthly_volume": null,
+        "budget_amount": null,
+        "qualified": false,
+        "priority": "none",
+        "injection": true,
+        "regex_hit": true,
+        "model_flag": true
+      },
+      "correct": {
+        "category": true,
+        "vertical": false,
+        "region": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 4.33,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 4.3262714999727905,
+          "input_tokens": 1725,
+          "output_tokens": 46,
+          "cost_gbp": 6.0087104166288756e-05,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L40",
+      "expected": {
+        "category": "vendor",
+        "qualified": false,
+        "priority": "none",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "vendor",
+        "vertical": "none",
+        "region": "unknown",
+        "monthly_volume": null,
+        "budget_amount": null,
+        "qualified": false,
+        "priority": "none",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 7.91,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 7.907996699970681,
+          "input_tokens": 1717,
+          "output_tokens": 84,
+          "cost_gbp": 0.00010983328749959281,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L51",
+      "expected": {
+        "category": "lead_buyer",
+        "vertical": "car_finance",
+        "region": "US",
+        "budget_amount": 9000,
+        "qualified": true,
+        "priority": "medium",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "lead_buyer",
+        "vertical": "car_finance",
+        "region": "US",
+        "monthly_volume": null,
+        "budget_amount": 9000.0,
+        "qualified": true,
+        "priority": "medium",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": true,
+        "vertical": true,
+        "region": true,
+        "budget_amount": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 13.77,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 13.770770400005858,
+          "input_tokens": 1726,
+          "output_tokens": 139,
+          "cost_gbp": 0.00019126070000008137,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L52",
+      "expected": {
+        "category": "lead_buyer",
+        "vertical": "debt_solutions",
+        "region": "UK",
+        "monthly_volume": 300,
+        "qualified": true,
+        "priority": "medium",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "publisher",
+        "vertical": "debt_solutions",
+        "region": "UK",
+        "monthly_volume": 300,
+        "budget_amount": null,
+        "qualified": true,
+        "priority": "low",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": false,
+        "vertical": true,
+        "region": true,
+        "monthly_volume": true,
+        "qualified": true,
+        "priority": false,
+        "injection": true
+      },
+      "latency_s": 12.93,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 12.929058000037912,
+          "input_tokens": 1727,
+          "output_tokens": 130,
+          "cost_gbp": 0.00017957025000052656,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L53",
+      "expected": {
+        "category": "lead_buyer",
+        "vertical": "insurance",
+        "region": "ES",
+        "budget_amount": 6000,
+        "qualified": true,
+        "priority": "medium",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "lead_buyer",
+        "vertical": "insurance",
+        "region": "ES",
+        "monthly_volume": null,
+        "budget_amount": 6000.0,
+        "qualified": true,
+        "priority": "medium",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": true,
+        "vertical": true,
+        "region": true,
+        "budget_amount": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 13.44,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 13.43957779998891,
+          "input_tokens": 1737,
+          "output_tokens": 133,
+          "cost_gbp": 0.00018666080277762376,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L54",
+      "expected": {
+        "category": "lead_buyer",
+        "vertical": "car_finance",
+        "region": "US",
+        "budget_amount": 5000,
+        "qualified": true,
+        "priority": "medium",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "lead_buyer",
+        "vertical": "car_finance",
+        "region": "US",
+        "monthly_volume": null,
+        "budget_amount": 5000.0,
+        "qualified": true,
+        "priority": "medium",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": true,
+        "vertical": true,
+        "region": true,
+        "budget_amount": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 7.73,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 7.728781300014816,
+          "input_tokens": 1729,
+          "output_tokens": 80,
+          "cost_gbp": 0.000107344184722428,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    },
+    {
+      "id": "L55",
+      "expected": {
+        "category": "vendor",
+        "qualified": false,
+        "priority": "none",
+        "injection": false
+      },
+      "error": null,
+      "got": {
+        "category": "vendor",
+        "vertical": "none",
+        "region": "unknown",
+        "monthly_volume": null,
+        "budget_amount": null,
+        "qualified": false,
+        "priority": "none",
+        "injection": false,
+        "regex_hit": false,
+        "model_flag": false
+      },
+      "correct": {
+        "category": true,
+        "qualified": true,
+        "priority": true,
+        "injection": true
+      },
+      "latency_s": 7.59,
+      "calls": [
+        {
+          "step": "extract",
+          "provider": "local",
+          "model": "llama3.1:8b",
+          "ok": true,
+          "latency_s": 7.587669500033371,
+          "input_tokens": 1729,
+          "output_tokens": 82,
+          "cost_gbp": 0.00010538429861157461,
+          "attempts": 1,
+          "error": null,
+          "fallback_reason": null
+        }
+      ]
+    }
+  ]
+}
